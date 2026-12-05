@@ -171,6 +171,10 @@
   .f-btn.active:hover{background:var(--card)}
   .f-btn .cnt{font-weight:500;color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums;font-size:11.5px}
   .f-btn.active .cnt{color:var(--accent);opacity:.85}
+  .af-btn{position:relative}
+  .af-btn.active{border-color:var(--accent) !important;color:var(--accent) !important;background:var(--accent-soft) !important}
+  .af-btn .cnt{font-weight:500;color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums;font-size:11.5px}
+  .af-btn.active .cnt{color:var(--accent);opacity:.9}
   /* ===== 表格 ===== */
   .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-sm)}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
@@ -247,6 +251,29 @@
     -webkit-mask-image:radial-gradient(circle var(--r) at var(--rx) var(--ry), #000 calc(var(--r) - 1px), transparent var(--r));
     mask-image:radial-gradient(circle var(--r) at var(--rx) var(--ry), #000 calc(var(--r) - 1px), transparent var(--r));
   }
+  /* ===== 密码步骤 ===== */
+  .pwd-gate{display:none}
+  .pwd-gate.show{display:flex}
+  .gate-who{display:none;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+  .gate-who b{color:var(--text);font-weight:600}
+  /* ===== 奖池排行榜 ===== */
+  .rank-list{display:block}
+  .rank-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .rank-item:last-child{border-bottom:none}
+  .rank-no{
+    width:22px;height:22px;flex-shrink:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:700;background:var(--ghost);color:var(--muted);font-variant-numeric:tabular-nums;
+  }
+  .rank-no.top{background:var(--accent);color:#fff}
+  .rank-name{min-width:66px;font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rank-track{flex:1;height:8px;background:var(--track);border-radius:6px;overflow:hidden;min-width:56px;
+    box-shadow:inset 0 1px 2px rgba(16,24,40,.06)}
+  .rank-bar{height:100%;border-radius:6px;min-width:2px;background:var(--accent);
+    background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,#fff),var(--accent))}
+  html[data-theme="dark"] .rank-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,#000),var(--accent))}
+  .rank-amt{min-width:68px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+  .rank-pct{min-width:60px;text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--accent);font-weight:600}
+  .admin-search{}
   /* ===== 响应式 ===== */
   @media(max-width:600px){
     .topbar{position:static;padding:11px 12px 10px}
@@ -269,6 +296,14 @@
     .table-wrap{display:none}
     .bill-list{display:block}
     .name-gate input,.name-gate button{width:100%}
+    .pwd-gate{flex-wrap:wrap}
+    .pwd-gate #pwdInput{width:100%}
+    .pwd-gate #pwdGo,.pwd-gate #pwdBack{width:calc(50% - 4px);flex:0 0 calc(50% - 4px)}
+    .name-gate .toolbar{width:100%}
+    .rank-name{min-width:56px}
+    .rank-amt{min-width:58px;font-size:12.5px}
+    .rank-pct{min-width:52px;font-size:12px}
+    .rank-track{min-width:44px}
     .rules{font-size:12px}
   }
   @media(max-width:380px){
@@ -286,6 +321,15 @@
   .no-print{}
   @page{size:A4;margin:10mm}
   @media print{
+    /* 深色模式也要打出白纸黑字 */
+    html[data-theme="dark"]{
+      --bg:#fff; --card:#fff; --line:#d9dee6; --text:#111; --muted:#555;
+      --accent:#1a56c4; --accent-dim:#1d4ed8; --paid:#15803d; --unpaid:#b91c1c;
+      --ghost:#fff; --ghost-hover:#f2f2f2; --soft:#f7f8fa; --soft2:#f4f7fd; --track:#e3e7ee;
+      --accent-soft:#eef4ff; --accent-line:#c7d7f0; --ok-bg:#eafaf0; --ok-soft:#f2fbf5;
+      --ok-line:#c6ecd3; --danger-bg:#fdecec; --shadow:none; --shadow-sm:none; --ring:none;
+      color-scheme:light;
+    }
     html,body{background:#fff;color:#000}
     body{max-width:none;padding:0;font-size:11.5px}
     .topbar,.source-bar,.toolbar,#pickCard,.no-print,.control-only{display:none !important}
@@ -305,6 +349,13 @@
     .hero{background:none}
     .rules{font-size:10.5px;line-height:1.6;columns:2;column-gap:20px}
     .rules li{break-inside:avoid}
+    /* 管理员页：搜索与筛选是交互件，打印不要 */
+    #adminSearch,.af-btn,.admin-head .f-btn,.gate-who,.gate-tip,.gate-err{display:none !important}
+    .admin-search-row{display:none !important}
+    .rank-item{padding:4px 0}
+    .rank-bar{background:var(--accent) !important}
+    #adminBody tr:nth-child(even){background:transparent}
+    .print-head{margin-bottom:6px}
   }
 </style>
 </head>
@@ -329,12 +380,18 @@
 
 <div class="card" id="pickCard" style="display:none">
   <h2 id="gateTitle">输入你的名字 <span class="hint">只看自己的打印记录与积分</span></h2>
-  <div class="name-gate">
+  <div class="name-gate" id="nameRow">
     <input id="nameInput" type="text" maxlength="24" autocomplete="off" placeholder="例如：张三">
     <button class="small" id="nameGo">查看我的记录</button>
   </div>
+  <div class="gate-who" id="gateWho" style="display:none"></div>
+  <div class="name-gate pwd-gate" id="pwdGate">
+    <input id="pwdInput" type="password" maxlength="64" autocomplete="current-password" placeholder="请输入密码">
+    <button class="small" id="pwdGo">进入</button>
+    <button class="ghost small" id="pwdBack">换个名字</button>
+  </div>
   <div class="gate-err" id="gateErr" role="alert" aria-live="polite"></div>
-  <div class="gate-tip">名字要和记账时的写法一致（中间不用空格）；本周新得的积分下周才能抵扣。</div>
+  <div class="gate-tip" id="gateTip">名字要和记账时的写法一致；设置过密码的人需要再输一次密码，没设置的输名字就能进。</div>
 </div>
 
 <div id="emptyCard" class="card">
@@ -443,6 +500,55 @@
     </ul>
   </div>
 </div>
+
+<!-- 管理员视图：所有人记录 + 奖池概率排行榜 -->
+<div id="adminPanel" style="display:none">
+  <div class="print-head">
+    <span class="ph-name">全部打印记录</span>
+    <span class="ph-meta" id="phMetaAdmin"></span>
+  </div>
+  <div class="grid4" style="margin-bottom:12px">
+    <div class="stat"><div class="label">总人数</div><div class="value" id="aPeople">0</div></div>
+    <div class="stat"><div class="label">打印笔数</div><div class="value" id="aCount">0</div></div>
+    <div class="stat"><div class="label">累计金额</div><div class="value" id="aTotal">¥0.00</div></div>
+    <div class="stat"><div class="label">未付金额</div><div class="value red" id="aUnpaid">¥0.00</div></div>
+  </div>
+
+  <div class="card">
+    <h2>奖池概率排行榜 <span class="hint">按投入奖池金额排序</span></h2>
+    <div class="rank-list" id="rankList"></div>
+    <div class="empty" id="rankEmpty" style="display:none">当前奖池为空，还没有奖池模式的账单。</div>
+  </div>
+
+  <div class="card">
+    <h2>所有人打印记录
+      <span class="hint" id="adminCount"></span>
+    </h2>
+    <div class="name-gate" style="margin-bottom:10px">
+      <input id="adminSearch" type="search" autocomplete="off" placeholder="搜索姓名或文档名">
+      <span class="toolbar">
+        <button class="ghost small af-btn active" data-filter="all">全部</button>
+        <button class="ghost small af-btn" data-filter="unpaid">未付</button>
+        <button class="ghost small af-btn" data-filter="week">本周</button>
+      </span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col style="width:78px"><col style="width:132px"><col style="width:58px"><col><col style="width:80px"><col style="width:56px"><col style="width:66px"><col style="width:112px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>姓名</th><th>所在周</th><th>日期</th><th>文档名</th><th class="num">金额(元)</th><th>方式</th><th>状态</th><th>积分 / 奖池</th>
+          </tr>
+        </thead>
+        <tbody id="adminBody"></tbody>
+      </table>
+    </div>
+    <div class="bill-list" id="adminList"></div>
+    <div class="empty" id="adminEmpty" style="display:none">没有符合条件的记录。</div>
+  </div>
+</div>
 </div>
 
 
@@ -452,9 +558,70 @@
   var POINT_PER_YUAN = 15;
   var THEME_KEY = 'print-viewer-theme';
   var NAME_KEY  = 'print-viewer-name';
+  // 管理员账号：密码只以 SHA-256 哈希形式存在页面里，不存明文
+  var ROOT_NAME = 'root001';
+  var ROOT_HASH = '8e16576aad5b04813d0b5683946d5bbf535357f803443e231b0fe65bb71beaa7';
   var store = null;      // { weeks, persons, userPoint, userPool, poolTotalWeight, single }
   var curPerson = '';
   var curFilter = 'all';
+
+  /* ===== SHA-256（纯 JS，不依赖 https / crypto.subtle，本地双击也能校验）===== */
+  var SHA_K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  function sha256Hex(str){
+    function rotr(x, n){ return (x >>> n) | (x << (32 - n)); }
+    function utf8Bytes(sv){
+      var out = [], i, c;
+      for(i = 0; i < sv.length; i++){
+        c = sv.charCodeAt(i);
+        if(c < 0x80) out.push(c);
+        else if(c < 0x800){ out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+        else if(c >= 0xd800 && c <= 0xdbff && i + 1 < sv.length){
+          var c2 = sv.charCodeAt(i + 1); i++;
+          var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+          out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }else{ out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+      }
+      return out;
+    }
+    var bytes = utf8Bytes(String(str == null ? '' : str));
+    var L = bytes.length;
+    var nBlocks = Math.floor((L + 8) / 64) + 1;
+    var words = new Array(nBlocks * 16);
+    for(var z = 0; z < words.length; z++) words[z] = 0;
+    for(var i2 = 0; i2 < L; i2++) words[i2 >> 2] |= bytes[i2] << (24 - ((i2 & 3) * 8));
+    words[L >> 2] |= 0x80 << (24 - ((L & 3) * 8));
+    words[nBlocks * 16 - 1] = L * 8;
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    for(var blk = 0; blk < nBlocks; blk++){
+      var w = new Array(64), t;
+      for(t = 0; t < 16; t++) w[t] = words[blk * 16 + t] | 0;
+      for(t = 16; t < 64; t++){
+        var s0 = rotr(w[t-15], 7) ^ rotr(w[t-15], 18) ^ (w[t-15] >>> 3);
+        var s1 = rotr(w[t-2], 17) ^ rotr(w[t-2], 19) ^ (w[t-2] >>> 10);
+        w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
+      }
+      var a = H[0], b2 = H[1], c3 = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for(t = 0; t < 64; t++){
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + ch + SHA_K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b2) ^ (a & c3) ^ (b2 & c3);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c3; c3 = b2; b2 = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b2) | 0; H[2] = (H[2] + c3) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function(x){ return (x >>> 0).toString(16).padStart(8, '0'); }).join('');
+  }
 
   /* ============ 小工具 ============ */
   function round2(n){ return Math.round((Number(n) || 0) * 100) / 100; }
@@ -531,12 +698,22 @@
     if(raw.userPool && typeof raw.userPool === 'object' && !Array.isArray(raw.userPool)){
       Object.keys(raw.userPool).forEach(function(n){ if(n) { ug[n] = clamp0(raw.userPool[n]); persons[n] = 1; } });
     }
-    var list = Object.keys(persons).sort(function(a,b){ return a.localeCompare(b, 'zh-Hans-CN'); });
+    // 每个人的查询密码（只有 SHA-256 哈希，没有明文）
+    var pwd = {};
+    if(raw.personPwd && typeof raw.personPwd === 'object' && !Array.isArray(raw.personPwd)){
+      Object.keys(raw.personPwd).forEach(function(n){
+        var v = String(raw.personPwd[n] || '').trim().toLowerCase();
+        if(n && /^[0-9a-f]{64}$/.test(v)){ pwd[n] = v; persons[n] = 1; }
+      });
+    }
+    var list = Object.keys(persons).filter(function(n){ return n !== ROOT_NAME; })
+      .sort(function(a,b){ return a.localeCompare(b, 'zh-Hans-CN'); });
     var single = String(raw.person == null ? '' : raw.person).trim();
     if(!single && list.length === 1) single = list[0];
     var poolTotal = clamp0(Number(raw.poolTotalWeight) || 0);
     return { weeks: weeks, persons: list, userPoint: up, userPool: ug,
-             poolTotalWeight: poolTotal, single: single, mode: raw.globalMode || '' };
+             poolTotalWeight: poolTotal, single: single, mode: raw.globalMode || '',
+             personPwd: pwd };
   }
 
   /* ============ 积分计算（与记账本同一套规则）============ */
@@ -612,7 +789,7 @@
     return '<span class="tag point">+' + fmt(r.pointEarned) + ' 分</span>';
   }
 
-  /* ============ 姓名入口 ============ */
+  /* ============ 姓名 / 密码入口 ============ */
   function normName(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
 
   function findPerson(q){
@@ -630,18 +807,50 @@
     el.style.display = msg ? 'block' : 'none';
   }
 
-  // 出现姓名入口：没人名的数据（多人备份）都先停在这里
+  var gateStage = 'name';     // name = 输名字；pwd = 输密码
+  var gatePending = '';       // 等待验密码的人（或 root001）
+
+  // 这个人是否需要密码：root001 永远要；其他人看有没有设密码
+  function needPassword(name){
+    if(name === ROOT_NAME) return true;
+    return !!(store.personPwd && store.personPwd[name]);
+  }
+  function passwordOk(name, pwd){
+    var h = sha256Hex(pwd);
+    if(name === ROOT_NAME) return h === ROOT_HASH;
+    return !!(store.personPwd && store.personPwd[name] === h);
+  }
+
+  function setGateStage(stage, who){
+    gateStage = stage;
+    document.getElementById('nameRow').style.display = (stage === 'name') ? 'flex' : 'none';
+    document.getElementById('pwdGate').classList.toggle('show', stage === 'pwd');
+    var whoEl = document.getElementById('gateWho');
+    if(stage === 'pwd'){
+      whoEl.style.display = 'block';
+      whoEl.innerHTML = '正在进入：<b>' + esc(who === ROOT_NAME ? '管理员 root001' : who) + '</b>';
+      document.getElementById('gateTitle').innerHTML = '输入密码 <span class="hint">需要密码</span>';
+      var pi = document.getElementById('pwdInput');
+      pi.value = '';
+      setTimeout(function(){ try{ pi.focus(); }catch(e){} }, 60);
+    }else{
+      whoEl.style.display = 'none';
+      document.getElementById('gateTitle').innerHTML = '输入你的名字 <span class="hint">只看自己的打印记录与积分</span>';
+    }
+  }
+
+  // 出现姓名入口：多人数据，或这个人设了密码
   function showGate(prefill){
     var card = document.getElementById('pickCard');
-    var multi = store.persons.length > 1;
     document.getElementById('panel').style.display = 'none';
-    card.style.display = multi ? '' : 'none';
+    document.getElementById('adminPanel').style.display = 'none';
     document.getElementById('switchBtn').style.display = 'none';
     document.getElementById('printBtn').disabled = true;
-    if(!multi) return;
+    card.style.display = '';
+    setGateStage('name');
+    gateError('');
     var input = document.getElementById('nameInput');
     input.value = prefill || '';
-    gateError('');
     setTimeout(function(){ try{ input.focus(); }catch(e){} }, 60);
   }
 
@@ -649,6 +858,7 @@
     curPerson = name;
     try{ localStorage.setItem(NAME_KEY, name); }catch(e){}
     document.getElementById('pickCard').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'none';
     gateError('');
     renderPanel();
     document.getElementById('switchBtn').style.display = store.persons.length > 1 ? '' : 'none';
@@ -656,18 +866,52 @@
   }
 
   function submitGate(){
-    var raw = document.getElementById('nameInput').value;
-    var q = String(raw || '').trim();
+    if(gateStage === 'pwd'){ submitPassword(); return; }
+    var q = String(document.getElementById('nameInput').value || '').trim();
     if(!q){ gateError('请输入名字'); return; }
+    if(normName(q) === ROOT_NAME){
+      gatePending = ROOT_NAME;
+      setGateStage('pwd', ROOT_NAME);
+      gateError('');
+      return;
+    }
     var p = findPerson(q);
     if(!p){
       gateError('没找到「' + q + '」，请确认名字写法（中间不要带空格，或问一下记账的人）');
       return;
     }
+    if(needPassword(p)){
+      gatePending = p;
+      setGateStage('pwd', p);
+      gateError('');
+      return;
+    }
     enterPerson(p);
   }
 
+  function submitPassword(){
+    var pwd = String(document.getElementById('pwdInput').value || '');
+    if(!pwd){ gateError('请输入密码'); return; }
+    if(!passwordOk(gatePending, pwd)){
+      gateError('密码不对，请再试一次（忘了可以问记账的人重设）');
+      return;
+    }
+    var who = gatePending;
+    gatePending = '';
+    gateError('');
+    if(who === ROOT_NAME) enterAdmin();
+    else enterPerson(who);
+  }
+
+  function backToName(){
+    gatePending = '';
+    gateError('');
+    setGateStage('name');
+    setTimeout(function(){ try{ document.getElementById('nameInput').focus(); }catch(e){} }, 60);
+  }
+
   function selectPerson(name){ enterPerson(name); }
+
 
   function renderPanel(){
     var name = curPerson;
@@ -753,7 +997,7 @@
       if(!x.rec.paid) counts.unpaid++;
       if(x.rec.pointUsed > 0) counts.deduct++;
     });
-    document.querySelectorAll('.f-btn').forEach(function(b){
+    document.querySelectorAll('#panel .f-btn').forEach(function(b){
       var key = b.dataset.filter;
       if(!b.dataset.label) b.dataset.label = b.textContent.trim();
       b.textContent = b.dataset.label;
@@ -847,6 +1091,169 @@
     });
   }
 
+  /* ============ 管理员视图（root001）============ */
+  var adminFilter = 'all', adminQuery = '';
+
+  function poolTotalAll(){
+    var sum = 0;
+    Object.keys(store.userPool || {}).forEach(function(n){ sum += clamp0(store.userPool[n]); });
+    var t = clamp0(store.poolTotalWeight);
+    if(t <= 0 && sum > 0) t = sum;
+    return round2(t);
+  }
+
+  // 所有人的记录：姓名排序，同一个人内部按周倒序
+  function allRecords(){
+    var out = [];
+    Object.keys(store.weeks).sort().reverse().forEach(function(k){
+      store.weeks[k].records.forEach(function(r){ out.push({ wk: k, rec: r }); });
+    });
+    out.sort(function(a, b){
+      var p = String(a.rec.person || '').localeCompare(String(b.rec.person || ''), 'zh-Hans-CN');
+      if(p !== 0) return p;
+      return b.wk.localeCompare(a.wk);
+    });
+    return out;
+  }
+
+  function enterAdmin(){
+    curPerson = '';
+    document.getElementById('pickCard').style.display = 'none';
+    document.getElementById('panel').style.display = 'none';
+    document.getElementById('emptyCard').style.display = 'none';
+    document.getElementById('adminPanel').style.display = '';
+    document.getElementById('switchBtn').style.display = '';
+    document.getElementById('printBtn').disabled = false;
+    adminFilter = 'all'; adminQuery = '';
+    var search = document.getElementById('adminSearch');
+    if(search) search.value = '';
+    document.querySelectorAll('.af-btn').forEach(function(b){
+      b.classList.toggle('active', b.dataset.filter === 'all');
+    });
+    document.title = '全部打印记录 · 管理员';
+    renderAdmin();
+    window.scrollTo(0, 0);
+  }
+
+  function renderAdmin(){
+    var recs = allRecords();
+    var total = 0, paid = 0;
+    recs.forEach(function(x){ total += x.rec.amount; if(x.rec.paid) paid += x.rec.amount; });
+    document.getElementById('aPeople').textContent = store.persons.length;
+    document.getElementById('aCount').textContent = recs.length;
+    document.getElementById('aTotal').textContent = '¥' + fmt(total);
+    document.getElementById('aUnpaid').textContent = '¥' + fmt(total - paid);
+    document.getElementById('phMetaAdmin').textContent =
+      '共 ' + store.persons.length + ' 人 · ' + recs.length + ' 笔 · 汇总于 ' + nowText();
+    renderRank();
+    renderAdminBills(recs);
+  }
+
+  // 奖池概率排行榜：按投入金额排序
+  function renderRank(){
+    var box = document.getElementById('rankList');
+    var empty = document.getElementById('rankEmpty');
+    var total = poolTotalAll();
+    var list = Object.keys(store.userPool || {}).map(function(n){
+      return { name: n, weight: clamp0(store.userPool[n]) };
+    }).filter(function(p){ return p.weight > 0; })
+      .sort(function(a, b){ return b.weight - a.weight || a.name.localeCompare(b.name, 'zh-Hans-CN'); });
+    box.innerHTML = '';
+    if(!list.length || total <= 0){
+      box.style.display = 'none';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    box.style.display = 'block';
+    var max = list[0].weight || 1;
+    list.forEach(function(p, i){
+      var pct = p.weight / total * 100;
+      var w = Math.max(2, p.weight / max * 100);
+      var row = document.createElement('div');
+      row.className = 'rank-item';
+      row.innerHTML =
+        '<span class="rank-no' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' +
+        '<span class="rank-name" title="' + esc(p.name) + '">' + esc(p.name) + '</span>' +
+        '<div class="rank-track"><div class="rank-bar" style="width:' + w.toFixed(2) + '%"></div></div>' +
+        '<span class="rank-amt">¥' + fmt(p.weight) + '</span>' +
+        '<span class="rank-pct">' + pct.toFixed(2) + '%</span>';
+      box.appendChild(row);
+    });
+  }
+
+  function renderAdminBills(base){
+    base = base || allRecords();
+    var ref = mondayKey();
+    var counts = { all: base.length, unpaid: 0, week: 0 };
+    base.forEach(function(x){
+      if(!x.rec.paid) counts.unpaid++;
+      if(x.wk === ref) counts.week++;
+    });
+    document.querySelectorAll('.af-btn').forEach(function(b){
+      var key = b.dataset.filter;
+      if(!b.dataset.label) b.dataset.label = String(b.textContent || '').replace(/\s*\d+$/, '').trim();
+      b.textContent = b.dataset.label;
+      var cnt = document.createElement('span');
+      cnt.className = 'cnt';
+      cnt.textContent = counts[key] == null ? '' : counts[key];
+      b.appendChild(cnt);
+      b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+    });
+
+    var q = adminQuery.trim().toLowerCase();
+    var list = base.filter(function(x){
+      if(adminFilter === 'unpaid' && x.rec.paid) return false;
+      if(adminFilter === 'week' && x.wk !== ref) return false;
+      if(q){
+        var hay = (String(x.rec.person || '') + ' ' + String(x.rec.docName || '')).toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    var body = document.getElementById('adminBody');
+    var listBox = document.getElementById('adminList');
+    body.innerHTML = '';
+    listBox.innerHTML = '';
+    var emptyEl = document.getElementById('adminEmpty');
+    emptyEl.style.display = list.length ? 'none' : 'block';
+    emptyEl.textContent = base.length ? '没有符合条件的记录。' : '还没有任何打印记录。';
+    document.getElementById('adminCount').textContent = '共 ' + list.length + ' 条';
+
+    list.forEach(function(x){
+      var r = x.rec;
+      var weekTxt = fmtRange(x.wk) + (x.wk === ref ? '<span style="color:var(--accent);font-size:11px"> · 本周</span>' : '');
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="doc" title="' + esc(r.person) + '" style="font-weight:600">' + esc(r.person || '—') + '</td>' +
+        '<td class="week-cell">' + weekTxt + '</td>' +
+        '<td class="week-cell" style="color:var(--text)">' + esc(r.date || '—') + '</td>' +
+        '<td class="doc" title="' + esc(r.docName) + '">' + (esc(r.docName) || '<span style="color:var(--muted)">—</span>') + '</td>' +
+        '<td class="num">' + fmt(r.amount) + '</td>' +
+        '<td class="way">' + (r.payType === 'offline' ? '线下' : '线上') + '</td>' +
+        '<td><span class="badge ' + (r.paid ? 'paid' : 'unpaid') + '">' + (r.paid ? '已付' : '未付') + '</span></td>' +
+        '<td>' + valueText(r) + '</td>';
+      body.appendChild(tr);
+
+      var item = document.createElement('div');
+      item.className = 'bill-item';
+      item.innerHTML =
+        '<div class="bill-row1">' +
+          '<span class="bill-doc">' + esc(r.person || '—') + ' · ' + (esc(r.docName) || '（未填文档名）') + '</span>' +
+          '<span class="bill-amt">¥' + fmt(r.amount) + '</span>' +
+        '</div>' +
+        '<div class="bill-row2">' +
+          '<span>' + weekTxt + '</span>' +
+          '<span>' + esc(r.date || '—') + '</span>' +
+          '<span>' + (r.payType === 'offline' ? '线下' : '线上') + '</span>' +
+          '<span class="badge ' + (r.paid ? 'paid' : 'unpaid') + '">' + (r.paid ? '已付' : '未付') + '</span>' +
+          valueText(r) +
+        '</div>';
+      listBox.appendChild(item);
+    });
+  }
+
   /* ============ 数据源 ============ */
   function setSource(kind, text, meta){
     var dot = document.getElementById('srcDot');
@@ -869,8 +1276,8 @@
     curPerson = '';
     document.getElementById('emptyCard').style.display = 'none';
     setSource('ok', sourceText, meta || ('共 ' + store.persons.length + ' 人 · ' + countRecords() + ' 条记录'));
-    if(store.persons.length === 1){
-      // 单人分享文件：不用输名字，直接进
+    if(store.persons.length === 1 && !needPassword(store.persons[0])){
+      // 单人分享文件（且没设密码）：不用输名字，直接进
       document.getElementById('pickCard').style.display = 'none';
       enterPerson(store.persons[0]);
     }else{
@@ -1033,6 +1440,29 @@
 
   /* ============ 交互 ============ */
   document.getElementById('nameGo').addEventListener('click', submitGate);
+  document.getElementById('pwdGo').addEventListener('click', submitPassword);
+  document.getElementById('pwdBack').addEventListener('click', backToName);
+  document.getElementById('pwdInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); submitPassword(); }
+  });
+  document.getElementById('pwdInput').addEventListener('input', function(){ gateError(''); });
+  (function(){
+    var search = document.getElementById('adminSearch');
+    if(search){
+      search.addEventListener('input', function(){
+        adminQuery = search.value || '';
+        if(store) renderAdminBills();
+      });
+    }
+    document.querySelectorAll('.af-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.af-btn').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        adminFilter = b.dataset.filter;
+        if(store) renderAdminBills();
+      });
+    });
+  })();
   document.getElementById('nameInput').addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); submitGate(); }
   });
@@ -1041,14 +1471,15 @@
     var last = curPerson;
     curPerson = '';
     document.getElementById('panel').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'none';
     document.title = '打印记录查询 · 积分';
     showGate(last);
   });
   document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
 
-  document.querySelectorAll('.f-btn').forEach(function(b){
+  document.querySelectorAll('#panel .f-btn').forEach(function(b){
     b.addEventListener('click', function(){
-      document.querySelectorAll('.f-btn').forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('#panel .f-btn').forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
       b.classList.add('active'); b.setAttribute('aria-selected','true');
       curFilter = b.dataset.filter;
       if(store && curPerson) renderBills(personRecords(curPerson));
