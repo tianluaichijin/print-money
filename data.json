@@ -13,7 +13,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.06,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "z526y6t",
@@ -26,7 +27,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.06,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "rqvjqoi",
@@ -39,7 +41,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.15,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "7yw7qg0",
@@ -52,7 +55,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.06,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "ql30js4",
@@ -65,7 +69,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.15,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "ordia2c",
@@ -78,7 +83,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.15,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "6no0ikd",
@@ -91,7 +97,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.06,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "38q21nz",
@@ -104,7 +111,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.3,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         },
         {
           "id": "er56ada",
@@ -117,7 +125,8 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.15,
-          "pointUsed": 0
+          "pointUsed": 0,
+          "noEarn": false
         }
       ]
     },
@@ -600,20 +609,38 @@
           "noEarn": false
         }
       ]
+    },
+    "2026-11-30": {
+      "records": [
+        {
+          "id": "x8adagn",
+          "date": "12/6",
+          "docName": "九年级英语单词",
+          "person": "程苏雅",
+          "amount": 10,
+          "paid": true,
+          "payType": "offline",
+          "modeMark": "pool",
+          "poolContrib": 0.2,
+          "pointEarned": 0,
+          "pointUsed": 0,
+          "deductAmount": 0,
+          "noEarn": false
+        }
+      ]
+    },
+    "2026-12-07": {
+      "records": []
     }
   },
-  "names": [],
-  "trash": [],
-  "globalMode": "pool",
-  "poolTotalWeight": 4.69,
+  "userPoint": {},
   "userPool": {
-    "周润飞": 0.06,
     "李宇翰": 0.27,
     "刘一弘": 0.53,
     "周代勇": 0.16,
     "刘恒宇": 0.3,
     "甄琳": 0.23,
-    "程苏雅": 0.12,
+    "程苏雅": 0.32,
     "鄂岱昂": 0.38,
     "靳岩杰": 0.45,
     "张其杭": 0.16,
@@ -621,9 +648,12 @@
     "魏峥": 0.23,
     "孙夕凡": 0.28,
     "彭钰炫": 0.38,
-    "王依一": 0.05,
-    "任羽帆": 0.3
+    "任羽帆": 0.3,
+    "周润飞": 0.06,
+    "王依一": 0.05
   },
-  "userPoint": {},
-  "releaseLog": []
+  "poolTotalWeight": 4.89,
+  "globalMode": "pool",
+  "personPwd": {},
+  "exportedAt": "2026-12-12T12:07:51.850Z"
 }
