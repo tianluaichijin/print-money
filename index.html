@@ -157,6 +157,32 @@
   .name-gate button{padding:11px 20px;font-weight:600}
   .gate-err{display:none;margin-top:10px;font-size:12.5px;color:var(--unpaid);line-height:1.6}
   .gate-tip{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.75}
+  /* ===== 登录表单 ===== */
+  .login-form{display:flex;flex-direction:column;gap:10px}
+  .lf-row{display:flex;flex-direction:column;gap:6px}
+  .lf-label{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .lf-hint{font-weight:400;font-size:11.5px;color:var(--muted);opacity:.85}
+  .login-form input[type="text"],
+  .login-form input[type="password"]{
+    width:100%;padding:11px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);
+    background:var(--soft);color:var(--text);font-size:15px;font-family:inherit;outline:none;
+    transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+  }
+  .login-form input::placeholder{color:var(--muted);opacity:.85}
+  .login-form input:hover{border-color:var(--ghost-hover)}
+  .login-form input:focus{border-color:var(--accent);background:var(--card);box-shadow:var(--ring)}
+  .lf-remember{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text);cursor:pointer;user-select:none;padding:2px 0}
+  .lf-remember input{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
+  .lf-btn{width:100%;padding:11px 20px;font-weight:600;margin-top:2px}
+  html[data-skin^="550w"] .lf-hint{opacity:.72}
+  html[data-skin^="550w"] .lf-remember input{accent-color:var(--accent) !important}
+  html[data-skin^="550w"] .lf-btn{
+    background:rgba(179,39,42,.30) !important; border:1px solid #b3272a !important; color:#fff !important;
+  }
+  html[data-skin^="550w"] .lf-btn:hover:not(:disabled){background:rgba(179,39,42,.46) !important; color:#fff !important}
+  html[data-skin="550w-light"] .lf-btn{background:#14181a !important; border-color:#14181a !important; color:#fff !important}
+  html[data-skin="550w-light"] .lf-btn:hover:not(:disabled){background:#000 !important; border-color:#000 !important; color:#fff !important}
+  @media (max-width:520px){ .lf-hint{display:block;margin-top:2px} }
   /* ===== 积分主卡 ===== */
   .hero{
     background:linear-gradient(150deg,var(--accent-soft) 0%, var(--card) 58%);
@@ -332,11 +358,8 @@
     .week-list .amt{min-width:62px;font-size:13px}
     .table-wrap{display:none}
     .bill-list{display:block}
-    .name-gate input,.name-gate button{width:100%}
-    .pwd-gate{flex-wrap:wrap}
-    .pwd-gate #pwdInput{width:100%}
-    .pwd-gate #pwdGo,.pwd-gate #pwdBack{width:calc(50% - 4px);flex:0 0 calc(50% - 4px)}
-    .name-gate .toolbar{width:100%}
+    .login-form input[type="text"],.login-form input[type="password"]{font-size:16px}
+    .lf-btn{width:100%}
     .rank-name{min-width:56px}
     .rank-amt{min-width:58px;font-size:12.5px}
     .rank-pct{min-width:52px;font-size:12px}
@@ -683,19 +706,23 @@
 </div>
 
 <div class="card" id="pickCard" style="display:none">
-  <h2 id="gateTitle">输入你的名字 <span class="hint">只看自己的打印记录与积分</span></h2>
-  <div class="name-gate" id="nameRow">
-    <input id="nameInput" type="text" maxlength="24" autocomplete="off" placeholder="例如：张三">
-    <button class="small" id="nameGo">查看我的记录</button>
-  </div>
-  <div class="gate-who" id="gateWho" style="display:none"></div>
-  <div class="name-gate pwd-gate" id="pwdGate">
-    <input id="pwdInput" type="password" maxlength="64" autocomplete="current-password" placeholder="请输入密码">
-    <button class="small" id="pwdGo">进入</button>
-    <button class="ghost small" id="pwdBack">换个名字</button>
+  <h2 id="gateTitle">登录查看我的记录 <span class="hint">只看自己的打印记录与积分</span></h2>
+  <div class="login-form" id="loginForm">
+    <div class="lf-row">
+      <label class="lf-label" for="nameInput">姓名</label>
+      <input id="nameInput" type="text" maxlength="24" autocomplete="username" placeholder="例如：张三">
+    </div>
+    <div class="lf-row">
+      <label class="lf-label" for="pwdInput">密码 <span class="lf-hint">没设置密码就留空；需要设置密码请联系我</span></label>
+      <input id="pwdInput" type="password" maxlength="64" autocomplete="current-password" placeholder="没有密码可留空">
+    </div>
+    <label class="lf-remember" for="rememberChk">
+      <input type="checkbox" id="rememberChk"> 记住我，下次打开直接进入
+    </label>
+    <button class="small lf-btn" id="loginGo">进入</button>
   </div>
   <div class="gate-err" id="gateErr" role="alert" aria-live="polite"></div>
-  <div class="gate-tip" id="gateTip">名字要和记账时的写法一致；设置过密码的人需要再输一次密码，没设置的输名字就能进。</div>
+  <div class="gate-tip" id="gateTip">名字要和记账时的写法一致；没设过密码的人密码留空即可，忘记密码或需要设密码请联系记账的人。</div>
   <div class="w5-modeline" id="w5ModeLine"></div>
 </div>
 
@@ -810,7 +837,7 @@
     <h2>友情链接 <span class="hint">常见好用的站点</span></h2>
     <div class="fl-list">
       <!-- ↓ 把 href 换成你要放的网址、文字也改掉；要多几个就复制整行 <a class="fl-item"> -->
-      <a class="fl-item" href="https://docs.qq.com/sheet/DYkt5Q0xyQ2xJQnBW?tab=000001" target="_blank" rel="noopener">会考成绩</a>
+      <a class="fl-item" href="https://docs.qq.com/sheet/DYkt5Q0xyQ2xJQnBW?tab=000001" target="_blank" rel="noopener">会考成绩</a
     </div>
   </div>
 </div>
@@ -1141,8 +1168,7 @@
     el.style.display = msg ? 'block' : 'none';
   }
 
-  var gateStage = 'name';     // name = 输名字；pwd = 输密码
-  var gatePending = '';       // 等待验密码的人（或 root001）
+  var REMEMBER_KEY = 'print-viewer-remember';
 
   // 这个人是否需要密码：root001 永远要；其他人看有没有设密码
   function needPassword(name){
@@ -1154,26 +1180,29 @@
     if(name === ROOT_NAME) return h === ROOT_HASH;
     return !!(store.personPwd && store.personPwd[name] === h);
   }
-
-  function setGateStage(stage, who){
-    gateStage = stage;
-    document.getElementById('nameRow').style.display = (stage === 'name') ? 'flex' : 'none';
-    document.getElementById('pwdGate').classList.toggle('show', stage === 'pwd');
-    var whoEl = document.getElementById('gateWho');
-    if(stage === 'pwd'){
-      whoEl.style.display = 'block';
-      whoEl.innerHTML = '正在进入：<b>' + esc(who === ROOT_NAME ? '管理员 root001' : who) + '</b>';
-      document.getElementById('gateTitle').innerHTML = '输入密码 <span class="hint">需要密码</span>';
-      var pi = document.getElementById('pwdInput');
-      pi.value = '';
-      setTimeout(function(){ try{ pi.focus(); }catch(e){} }, 60);
-    }else{
-      whoEl.style.display = 'none';
-      document.getElementById('gateTitle').innerHTML = '输入你的名字 <span class="hint">只看自己的打印记录与积分</span>';
-    }
+  function rememberOn(){
+    try{ return localStorage.getItem(REMEMBER_KEY) === '1'; }catch(e){ return false; }
+  }
+  function rememberApply(name){
+    var chk = document.getElementById('rememberChk');
+    try{
+      localStorage.setItem(NAME_KEY, name);          // 始终记住上次的名字，用于预填
+      if(chk && chk.checked) localStorage.setItem(REMEMBER_KEY, '1');
+      else localStorage.removeItem(REMEMBER_KEY);
+    }catch(e){}
+  }
+  function rememberedName(){
+    var n = '';
+    try{ n = localStorage.getItem(NAME_KEY) || ''; }catch(e){}
+    return n;
+  }
+  function autoName(){
+    if(!rememberOn()) return '';
+    var n = rememberedName();
+    return n && findPerson(n) ? findPerson(n) : '';
   }
 
-  // 出现姓名入口：多人数据，或这个人设了密码
+  // 登录界面：一行姓名、一行密码 + 记住我
   function showGate(prefill){
     var card = document.getElementById('pickCard');
     document.getElementById('panel').style.display = 'none';
@@ -1181,11 +1210,14 @@
     document.getElementById('switchBtn').style.display = 'none';
     document.getElementById('printBtn').disabled = true;
     card.style.display = '';
-    setGateStage('name');
     gateError('');
     var input = document.getElementById('nameInput');
+    var pwd = document.getElementById('pwdInput');
+    var chk = document.getElementById('rememberChk');
     input.value = prefill || '';
-    setTimeout(function(){ try{ input.focus(); }catch(e){} }, 60);
+    if(pwd) pwd.value = '';
+    if(chk) chk.checked = rememberOn();
+    setTimeout(function(){ try{ (pwd && prefill && needPassword(prefill) ? pwd : input).focus(); }catch(e){} }, 60);
   }
 
   function enterPerson(name){
@@ -1200,51 +1232,38 @@
     document.getElementById('printBtn').disabled = false;
   }
 
+  // 一次提交：姓名 + 密码（没设密码的人密码留空）
   function submitGate(){
-    if(gateStage === 'pwd'){ submitPassword(); return; }
     var q = String(document.getElementById('nameInput').value || '').trim();
-    if(!q){ gateError('请输入名字'); return; }
+    var pwd = String((document.getElementById('pwdInput') || {}).value || '');
+    if(!q){ gateError('请输入姓名'); return; }
     // 550W 彩蛋：特定名字才会命中（不是公开按钮）
     if(window.__w5TryName && window.__w5TryName(q)) return;
+
     if(normName(q) === ROOT_NAME){
-      gatePending = ROOT_NAME;
-      setGateStage('pwd', ROOT_NAME);
+      if(!pwd){ gateError('管理员账号需要密码'); return; }
+      if(!passwordOk(ROOT_NAME, pwd)){ gateError('密码不对，请再试一次'); return; }
+      rememberApply(ROOT_NAME);
       gateError('');
+      enterAdmin();
       return;
     }
+
     var p = findPerson(q);
     if(!p){
       gateError('没找到「' + q + '」，请确认名字写法（中间不要带空格，或问一下记账的人）');
       return;
     }
     if(needPassword(p)){
-      gatePending = p;
-      setGateStage('pwd', p);
-      gateError('');
-      return;
+      if(!pwd){ gateError('「' + p + '」设了密码，请填写密码（忘记了请联系记账的人）'); return; }
+      if(!passwordOk(p, pwd)){
+        gateError('密码不对，请再试一次（忘了可以问记账的人重设）');
+        return;
+      }
     }
+    rememberApply(p);
+    gateError('');
     enterPerson(p);
-  }
-
-  function submitPassword(){
-    var pwd = String(document.getElementById('pwdInput').value || '');
-    if(!pwd){ gateError('请输入密码'); return; }
-    if(!passwordOk(gatePending, pwd)){
-      gateError('密码不对，请再试一次（忘了可以问记账的人重设）');
-      return;
-    }
-    var who = gatePending;
-    gatePending = '';
-    gateError('');
-    if(who === ROOT_NAME) enterAdmin();
-    else enterPerson(who);
-  }
-
-  function backToName(){
-    gatePending = '';
-    gateError('');
-    setGateStage('name');
-    setTimeout(function(){ try{ document.getElementById('nameInput').focus(); }catch(e){} }, 60);
   }
 
   function selectPerson(name){ enterPerson(name); }
@@ -1617,10 +1636,14 @@
     document.getElementById('emptyCard').style.display = 'none';
     setSource('ok', sourceText, meta || ('共 ' + store.persons.length + ' 人 · ' + countRecords() + ' 条记录'));
     renderSiteStrip();
-    if(store.persons.length === 1 && !needPassword(store.persons[0])){
-      // 单人分享文件（且没设密码）：不用输名字，直接进
+    var auto = autoName();
+    if(auto){
+      // 勾过「记住我」：不再登录，直接进上次那个人
       document.getElementById('pickCard').style.display = 'none';
-      enterPerson(store.persons[0]);
+      enterPerson(auto);
+    }else if(rememberOn() && normName(remembered) === ROOT_NAME){
+      document.getElementById('pickCard').style.display = 'none';
+      enterAdmin();
     }else{
       showGate(remembered);
     }
@@ -1890,13 +1913,22 @@
   initTheme();
 
   /* ============ 交互 ============ */
-  document.getElementById('nameGo').addEventListener('click', submitGate);
-  document.getElementById('pwdGo').addEventListener('click', submitPassword);
-  document.getElementById('pwdBack').addEventListener('click', backToName);
+  document.getElementById('loginGo').addEventListener('click', submitGate);
   document.getElementById('pwdInput').addEventListener('keydown', function(e){
-    if(e.key === 'Enter'){ e.preventDefault(); submitPassword(); }
+    if(e.key === 'Enter'){ e.preventDefault(); submitGate(); }
   });
   document.getElementById('pwdInput').addEventListener('input', function(){ gateError(''); });
+  document.getElementById('rememberChk').addEventListener('change', function(){
+    try{
+      if(this.checked){
+        localStorage.setItem(REMEMBER_KEY, '1');
+        var v = String(document.getElementById('nameInput').value || '').trim();
+        if(v) localStorage.setItem(NAME_KEY, v);
+      }else{
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+    }catch(e){}
+  });
   (function(){
     var search = document.getElementById('adminSearch');
     if(search){
@@ -2032,7 +2064,7 @@
     flipTimer = setTimeout(function(){
       if(!skinName()) return;
       var now = performance.now();
-      var n = 8 + Math.floor(Math.random()*12);
+      var n = Math.round((8 + Math.random()*12) * 1.2);   // 比原来多 20% 的 0/1 变化量
       for(var k=0;k<n;k++){
         var i = Math.floor(Math.random()*bits.length);
         bits[i] = Math.random() < 0.5 ? '0' : '1';
