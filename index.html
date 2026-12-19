@@ -36,7 +36,6 @@
     --danger-bg:#fdecec; --ok-bg:#e8f8ee;
     --accent-soft:#eff5ff; --accent-line:#cddffb;
     --ok-soft:#f2fbf5; --ok-line:#c6ecd3;
-    --gold:#d99a0b; --gold-soft:#fdf2cd; --gold-line:#eedbaa;
     --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.05);
     --shadow-sm:0 1px 2px rgba(16,24,40,.06);
     --ring:0 0 0 3px rgba(37,99,235,.16);
@@ -52,7 +51,6 @@
     --danger-bg:#3a1e22; --ok-bg:#10301e;
     --accent-soft:#131f31; --accent-line:#223549;
     --ok-soft:#10231a; --ok-line:#1b4d2e;
-    --gold:#ffce4a; --gold-soft:#2a2109; --gold-line:#4a3a12;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.45);
     --shadow-sm:0 1px 2px rgba(0,0,0,.4);
     --ring:0 0 0 3px rgba(91,147,245,.22);
@@ -106,34 +104,6 @@
   }
   .card h2{font-size:15px;font-weight:650;letter-spacing:.01em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .card h2 .hint{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0}
-  /* ===== 公告栏 / 开奖倒计时 ===== */
-  .notice-card{border-left:3px solid var(--accent)}
-  .notice-card.warn{border-left-color:var(--unpaid)}
-  .notice-card.good{border-left-color:var(--paid)}
-  .nt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-  .nt-tag{font-size:11px;letter-spacing:.1em;padding:2px 8px;border-radius:999px;
-    background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);white-space:nowrap}
-  .notice-card.warn .nt-tag{background:var(--danger-bg);color:var(--unpaid);border-color:var(--unpaid)}
-  .notice-card.good .nt-tag{background:var(--ok-soft);color:var(--paid);border-color:var(--ok-line)}
-  .nt-title{font-size:14.5px;font-weight:650;letter-spacing:.01em}
-  .nt-time{margin-left:auto;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .nt-body{font-size:13.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;color:var(--text)}
-  .draw-card{border-color:var(--accent-line);background:linear-gradient(150deg,var(--accent-soft) 0%, var(--card) 62%)}
-  .draw-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-  .draw-label{font-size:13px;font-weight:650;letter-spacing:.04em}
-  .draw-abs{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .draw-nums{display:flex;gap:8px;align-items:stretch}
-  .dn{flex:1 1 0;min-width:0;text-align:center;padding:8px 4px 6px;
-    background:var(--card);border:1px solid var(--line);border-radius:10px}
-  .dn b{display:block;font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-  .dn i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.1em}
-  .draw-card.soon .dn b{color:var(--unpaid)}
-  .draw-done{font-size:13.5px;color:var(--unpaid);line-height:1.7;letter-spacing:.02em}
-  @media(max-width:520px){
-    .dn b{font-size:21px}
-    .dn i{font-size:10px}
-  }
-
   /* ===== 数据源条 ===== */
   .source-bar{
     display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -163,7 +133,7 @@
     border-color:var(--accent-line);
   }
   .hero-label{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:6px}
-  .hero-num{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1.08;letter-spacing:-.02em}
+  .hero-num{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.08;letter-spacing:-.02em}
   .hero-num small{font-size:14px;font-weight:600;color:var(--muted);margin-left:5px;letter-spacing:0}
   .hero-side{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
   .pill{
@@ -184,7 +154,6 @@
   }
   .stat .label{font-size:11.5px;color:var(--muted);margin-bottom:5px;letter-spacing:.01em}
   .stat .value{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  #pValue{font-size:15px;line-height:1.45}
   .stat .value.accent{color:var(--accent)}
   .stat .value.red{color:var(--unpaid)}
   .stat .value.green{color:var(--paid)}
@@ -226,10 +195,9 @@
   .week-cell{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;white-space:nowrap}
   .way{font-size:12.5px;color:var(--muted)}
   .tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;line-height:17px;white-space:nowrap;border:1px solid transparent}
-  .tag.point{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line)}
+  .tag.point{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
   .tag.pool{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
-  .tag.used{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line)}
-  .ptnum{color:var(--gold)}
+  .tag.used{background:var(--ghost);color:var(--muted);border-color:var(--line)}
   .tag.old{background:transparent;color:var(--muted);border-color:transparent}
   .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
     font-size:12px;min-width:56px;justify-content:center;white-space:nowrap;border:1px solid transparent;font-weight:500}
@@ -358,7 +326,6 @@
     --track:#151b1e; --radius:2px; --radius-sm:2px;
     --danger-bg:#1b0d0e; --ok-bg:#08150e; --accent-soft:#140b0c; --accent-line:rgba(179,39,42,.35);
     --ok-soft:#08150e; --ok-line:#14402c;
-    --gold:#ffc93c; --gold-soft:#201806; --gold-line:#46370f;
     --shadow:none; --shadow-sm:none; --ring:0 0 0 2px rgba(179,39,42,.22);
     color-scheme:dark; background:#000;
   }
@@ -369,7 +336,6 @@
     --track:#e4e7e8; --radius:2px; --radius-sm:2px;
     --danger-bg:#fbecec; --ok-bg:#ecf8f2; --accent-soft:#f2f4f4; --accent-line:#cdd1d3;
     --ok-soft:#f2faf5; --ok-line:#b9e2cb;
-    --gold:#c98d0c; --gold-soft:#fdf4d4; --gold-line:#ecd9a8;
     --shadow:none; --shadow-sm:none; --ring:0 0 0 2px rgba(20,24,26,.18);
     color-scheme:light; background:#eff1f1;
   }
@@ -497,33 +463,12 @@
   @keyframes w5ring{0%{transform:scale(.1); opacity:.4}100%{transform:scale(1); opacity:0}}
   #w5Boot .w5b-flash{position:absolute; inset:0; background:#e8e8e8; opacity:0; pointer-events:none}
   @keyframes w5bootFlash{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
-  /* 启动时的格子脉冲层：全部格子一起亮 / 暗，第一遍红、第二遍白 */
-  #w5Boot .w5b-grid{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
-  #w5Boot .w5b-tear{
-    position:absolute; left:0; right:0; top:38%; height:10px; opacity:0; pointer-events:none;
-    background:linear-gradient(180deg, transparent, rgba(255,255,255,.5), transparent);
-  }
-  @keyframes w5tear{0%{opacity:.9; transform:scaleY(.4)}100%{opacity:0; transform:scaleY(3)}}
-  html[data-skin="550w-light"] #w5Boot .w5b-tear{background:linear-gradient(180deg, transparent, rgba(20,24,26,.35), transparent)}
   /* 终端模式下的提示行 */
   .w5-modeline{
     display:none; margin-top:10px; font-size:11.5px; letter-spacing:.08em;
     color:var(--accent); border-left:2px solid var(--accent); padding-left:8px;
   }
   html[data-skin^="550w"] .w5-modeline{display:block}
-  /* 公告栏 / 倒计时 · 终端皮肤 */
-  html[data-skin^="550w"] .notice-card{border-left-width:2px}
-  html[data-skin^="550w"] .nt-tag{border-radius:2px;background:transparent;color:var(--accent);border-color:rgba(179,39,42,.55);letter-spacing:.16em}
-  html[data-skin^="550w"] .notice-card.warn .nt-tag{color:var(--unpaid);border-color:var(--unpaid)}
-  html[data-skin^="550w"] .notice-card.good .nt-tag{color:var(--paid);border-color:var(--paid)}
-  html[data-skin^="550w"] .nt-title{letter-spacing:.06em}
-  html[data-skin^="550w"] .draw-card{background:linear-gradient(150deg,#1c1113,var(--card) 62%)}
-  html[data-skin="550w-light"] .draw-card{background:linear-gradient(150deg,#fbf3f2,var(--card) 62%)}
-  html[data-skin^="550w"] .dn{border-radius:2px;background:transparent;border-color:var(--line)}
-  html[data-skin^="550w"] .dn b{letter-spacing:.04em;color:var(--text)}
-  html[data-skin^="550w"] .draw-card.soon .dn b{color:var(--unpaid)}
-  html[data-skin="550w-light"] .draw-card .dn b{color:#14181a}
-  html[data-skin="550w-light"] .draw-card.soon .dn b{color:#b3272a}
   /* 友情链接 */
   .fl-list{display:flex; flex-wrap:wrap; gap:8px}
   .fl-item{
@@ -637,30 +582,6 @@
   <span id="srcMeta">支持记账本导出的备份 JSON</span>
 </div>
 
-<!-- 公告栏 / 开奖倒计时（内容全部在记账本的设置里改） -->
-<div id="noticeCard" class="card notice-card" style="display:none">
-  <div class="nt-head">
-    <span class="nt-tag" id="noticeTag">公告</span>
-    <span class="nt-title" id="noticeTitle"></span>
-    <span class="nt-time" id="noticeTime"></span>
-  </div>
-  <div class="nt-body" id="noticeBody"></div>
-</div>
-
-<div id="drawCard" class="card draw-card" style="display:none">
-  <div class="draw-top">
-    <span class="draw-label" id="drawLabel">距离下次开奖</span>
-    <span class="draw-abs" id="drawAbs"></span>
-  </div>
-  <div class="draw-nums" id="drawNums">
-    <div class="dn"><b id="dnD">00</b><i>天</i></div>
-    <div class="dn"><b id="dnH">00</b><i>时</i></div>
-    <div class="dn"><b id="dnM">00</b><i>分</i></div>
-    <div class="dn"><b id="dnS">00</b><i>秒</i></div>
-  </div>
-  <div class="draw-done" id="drawDone" style="display:none"></div>
-</div>
-
 <div class="card" id="pickCard" style="display:none">
   <h2 id="gateTitle">输入你的名字 <span class="hint">只看自己的打印记录与积分</span></h2>
   <div class="name-gate" id="nameRow">
@@ -725,12 +646,12 @@
 
   <!-- 积分明细 -->
   <div class="card">
-    <h2>积分明细 <span class="hint">线上 10 分抵 1 元 · 线下 15 分抵 1 元 · 每 1 元得 1 积分</span></h2>
+    <h2>积分明细 <span class="hint">15 分抵 1 元，仅线上支付可用</span></h2>
     <div class="grid4">
-      <div class="stat"><div class="label">累计获得</div><div class="value" id="pEarned" style="color:var(--gold)">0</div></div>
-      <div class="stat"><div class="label">已抵扣</div><div class="value" id="pUsed" style="color:var(--gold)">0</div></div>
-      <div class="stat"><div class="label">下周可用</div><div class="value" id="pPending" style="color:var(--gold)">0</div></div>
-      <div class="stat"><div class="label">可抵金额</div><div class="value" id="pValue" style="color:var(--gold)">¥0.00</div></div>
+      <div class="stat"><div class="label">累计获得</div><div class="value" id="pEarned">0</div></div>
+      <div class="stat"><div class="label">已抵扣</div><div class="value" id="pUsed">0</div></div>
+      <div class="stat"><div class="label">下周可用</div><div class="value" id="pPending">0</div></div>
+      <div class="stat"><div class="label">可抵金额</div><div class="value" id="pValue">¥0.00</div></div>
     </div>
   </div>
 
@@ -777,10 +698,10 @@
   <div class="card">
     <h2>积分规则</h2>
     <ul class="rules">
-      <li><b>线上支付 10 积分抵 1 元</b>，<b>线下支付 15 积分抵 1 元</b>，两种都能用。</li>
-      <li>本周新计入的积分 <b>下一周</b>才能使用；本周只能用之前攒下的积分。</li>
-      <li>每 <b>1 元 = 1 积分</b>，线上线下账单都能获得。</li>
-      <li>用了积分抵扣的那笔账单仍照常产生积分 / 奖池，但按 <b>抵扣后的金额</b>计算（例：¥11 抵 1 元 → 按 ¥10 计 10 分）。</li>
+      <li>只有<b>线上支付</b>的账单才能用积分抵扣，线下支付不可抵扣。</li>
+      <li>本周新计入的积分 <b>下一周</b>才能使用；本周只能用之前攒下的积分（1 元 = 1 分）。</li>
+      <li>用了积分抵扣的那笔账单，<b>不再产生</b>新积分，也不计入奖池奖金。</li>
+      <li>抵扣比例：<b>15 积分抵 1 元</b>。</li>
     </ul>
   </div>
 
@@ -848,8 +769,7 @@
 <script>
 (function(){
   'use strict';
-  var DEDUCT_ONLINE = 10;   // 线上 10 分抵 1 元
-  var DEDUCT_OFFLINE = 15;  // 线下 15 分抵 1 元
+  var POINT_PER_YUAN = 15;
   var THEME_KEY = 'print-viewer-theme';
   var NAME_KEY  = 'print-viewer-name';
   // 管理员账号：密码只以 SHA-256 哈希形式存在页面里，不存明文
@@ -1005,25 +925,9 @@
     var single = String(raw.person == null ? '' : raw.person).trim();
     if(!single && list.length === 1) single = list[0];
     var poolTotal = clamp0(Number(raw.poolTotalWeight) || 0);
-    // 公告栏 / 开奖倒计时（在记账本「设置 → 查询网站」里编辑）
-    var nRaw = (raw.notice && typeof raw.notice === 'object') ? raw.notice : null;
-    var notice = nRaw ? {
-      on: !!nRaw.on,
-      title: String(nRaw.title == null ? '' : nRaw.title).trim().slice(0, 40),
-      body: String(nRaw.body == null ? '' : nRaw.body).slice(0, 600),
-      level: nRaw.level === 'warn' ? 'warn' : (nRaw.level === 'good' ? 'good' : 'info'),
-      updated: String(nRaw.updated || '')
-    } : null;
-    var dRaw = (raw.draw && typeof raw.draw === 'object') ? raw.draw : null;
-    var draw = dRaw ? {
-      on: !!dRaw.on,
-      title: String(dRaw.title == null ? '' : dRaw.title).trim().slice(0, 24),
-      target: String(dRaw.target || '').trim().slice(0, 19),
-      doneText: String(dRaw.doneText == null ? '' : dRaw.doneText).trim().slice(0, 40)
-    } : null;
     return { weeks: weeks, persons: list, userPoint: up, userPool: ug,
              poolTotalWeight: poolTotal, single: single, mode: raw.globalMode || '',
-             personPwd: pwd, notice: notice, draw: draw };
+             personPwd: pwd };
   }
 
   /* ============ 积分计算（与记账本同一套规则）============ */
@@ -1089,15 +993,12 @@
     return out;
   }
   function valueText(r){
-    if(r.pointUsed > 0 && r.modeMark){
-      var isPool2 = r.modeMark === 'pool';
-      var earn = isPool2 ? ('奖池 +¥' + fmt(r.poolContrib)) : ('积分 +' + fmt(r.pointEarned) + ' 分');
-      var tip = '本笔已用 ' + fmt(r.pointUsed) + ' 分抵扣，抵扣后 ¥' + fmt(r.amount) + ' 仍照常计算：' + earn;
-      return '<span class="tag used" title="' + tip + '">已抵 ' + fmt(r.pointUsed) + ' 分 · ' + earn + '</span>';
+    if(r.pointUsed > 0){
+      var isPool = r.modeMark === 'pool';
+      var tip = '本笔已用 ' + fmt(r.pointUsed) + ' 分抵扣，不再产生' + (isPool ? '奖池奖金' : '新积分');
+      return '<span class="tag used" title="' + tip + '">已抵扣 ' + fmt(r.pointUsed) + ' 分</span>';
     }
-    if(!r.modeMark) return r.pointUsed > 0
-      ? '<span class="tag used" title="旧账单已用 ' + fmt(r.pointUsed) + ' 分抵扣">已抵 ' + fmt(r.pointUsed) + ' 分</span>'
-      : '<span class="tag old">—</span>';
+    if(!r.modeMark) return '<span class="tag old">—</span>';
     if(r.modeMark === 'pool') return '<span class="tag pool">奖池 ¥' + fmt(r.poolContrib) + '</span>';
     return '<span class="tag point">+' + fmt(r.pointEarned) + ' 分</span>';
   }
@@ -1246,7 +1147,7 @@
     document.getElementById('heroLabel').textContent = name + ' · 可用积分（本周可抵扣）';
     document.getElementById('usableNum').textContent = fmt(can);
     document.getElementById('phName').textContent = name + ' · 打印记录与积分';
-    document.getElementById('phMeta').textContent = '可用 ' + fmt(can) + ' 分（线上抵 ¥' + fmt(can / DEDUCT_ONLINE) + ' / 线下抵 ¥' + fmt(can / DEDUCT_OFFLINE) + '）' +
+    document.getElementById('phMeta').textContent = '可用 ' + fmt(can) + ' 分（抵 ¥' + fmt(can / POINT_PER_YUAN) + '）' +
       (pend > 0 ? ' · 下周可用 ' + fmt(pend) + ' 分' : '') + ' · 共 ' + recs.length + ' 笔 ¥' + fmt(total) +
       ' · 打印于 ' + nowText();
     document.title = name + ' · 打印记录与积分';
@@ -1261,10 +1162,7 @@
     document.getElementById('pEarned').textContent = fmt(L.earned) + ' 分';
     document.getElementById('pUsed').textContent = fmt(L.used) + ' 分';
     document.getElementById('pPending').textContent = fmt(pend) + ' 分';
-    // 线上线下汇率不同，这里给一个可抵区间：线上更划算（10 分抵 1 元）→ 线下（15 分抵 1 元）
-    document.getElementById('pValue').textContent = can > 0
-      ? ('线上 ¥' + fmt(can / DEDUCT_ONLINE) + ' · 线下 ¥' + fmt(can / DEDUCT_OFFLINE))
-      : '¥0.00';
+    document.getElementById('pValue').textContent = '¥' + fmt(can / POINT_PER_YUAN);
 
     var pills = [];
     if(thisWeekCount > 0){
@@ -1275,7 +1173,7 @@
     if(pend > 0) pills.push('<span class="pill warn">下周可用 ' + fmt(pend) + ' 分</span>');
     document.getElementById('heroPills').innerHTML = pills.join('');
 
-    var hint = '本周新得积分下一周才可用；本页按“本周之前攒下的积分 − 已用积分”计算可用额度。线上账单 10 分抵 1 元，线下账单 15 分抵 1 元，抵扣后仍按抵扣后的金额计积分。';
+    var hint = '本周新得积分下一周才可用；本页按“本周之前攒下的积分 − 已用积分”计算可用额度。';
     if(pend > 0) hint += '本周新得 ' + fmt(pend) + ' 分，' + fmtRange(nextMondayKey(ref)) + ' 起可用。';
     document.getElementById('usableHint').textContent = hint;
 
@@ -1289,9 +1187,9 @@
     if(!PS.known){
       note = '这份文件只有你自己的记录，拿不到总奖池，所以看不出中奖率；需要站点放进完整备份。';
     }else if(PS.total <= 0){
-      note = '当前奖池为空，还没有「奖池模式」的账单。奖池由奖池模式的账单按线上 5% / 线下 2% 累积，用积分抵扣的账单按抵扣后的金额计入。';
+      note = '当前奖池为空，还没有「奖池模式」的账单。奖池由奖池模式的账单按线上 5% / 线下 2% 累积，用积分抵扣的账单不计入。';
     }else{
-      note = '共 ' + PS.people + ' 人参与；中奖率 = 我的投入 ÷ 总奖池。奖池只由「奖池模式」的账单累积（线上 5% / 线下 2%），用积分抵扣的账单按抵扣后的金额计入。';
+      note = '共 ' + PS.people + ' 人参与；中奖率 = 我的投入 ÷ 总奖池。奖池只由「奖池模式」的账单累积（线上 5% / 线下 2%），用积分抵扣的账单不计入。';
     }
     document.getElementById('poolNote').textContent = note;
 
@@ -1595,7 +1493,6 @@
     curPerson = '';
     document.getElementById('emptyCard').style.display = 'none';
     setSource('ok', sourceText, meta || ('共 ' + store.persons.length + ' 人 · ' + countRecords() + ' 条记录'));
-    renderSiteStrip();
     if(store.persons.length === 1 && !needPassword(store.persons[0])){
       // 单人分享文件（且没设密码）：不用输名字，直接进
       document.getElementById('pickCard').style.display = 'none';
@@ -1611,116 +1508,6 @@
     Object.keys(store.weeks).forEach(function(k){ n += store.weeks[k].records.length; });
     return n;
   }
-  /* ============ 公告栏 / 开奖倒计时 ============
-     内容与开关都在记账本「设置 → 查询网站」里改，导出 data.json 后生效。 */
-  var drawTimer = null;
-
-  function pad2(n){ return (n < 10 ? '0' : '') + n; }
-
-  // "2026-12-20T20:00" / "2026-12-20 20:00" → 毫秒时间戳（按本地时间），失败返回 null
-  function parseDrawTarget(v){
-    var t = String(v || '').trim();
-    if(!t) return null;
-    var d = new Date(t.replace(' ', 'T'));
-    return isNaN(d.getTime()) ? null : d.getTime();
-  }
-  function fmtAbsTime(ms){
-    var d = new Date(ms);
-    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-  }
-  function stopDrawTimer(){
-    if(drawTimer){ clearInterval(drawTimer); drawTimer = null; }
-  }
-  function tickDraw(){
-    var card = document.getElementById('drawCard');
-    if(!card || card.style.display === 'none'){ stopDrawTimer(); return; }
-    var d = store && store.draw;
-    if(!d) return;
-    var nums = document.getElementById('drawNums');
-    var done = document.getElementById('drawDone');
-    var ms = parseDrawTarget(d.target);
-    if(ms === null){
-      card.classList.remove('soon');
-      nums.style.display = 'none';
-      done.style.display = '';
-      done.textContent = d.doneText || '开奖时间待定';
-      stopDrawTimer();
-      return;
-    }
-    var left = ms - Date.now();
-    if(left <= 0){
-      card.classList.remove('soon');
-      nums.style.display = 'none';
-      done.style.display = '';
-      done.textContent = d.doneText || '已到开奖时间，等待公布结果';
-      card.classList.add('done');
-      stopDrawTimer();
-      return;
-    }
-    card.classList.remove('done');
-    nums.style.display = '';
-    done.style.display = 'none';
-    // 最后一小时标红提示
-    card.classList.toggle('soon', left <= 3600000);
-    var sec = Math.floor(left / 1000);
-    var dd = Math.floor(sec / 86400); sec -= dd * 86400;
-    var hh = Math.floor(sec / 3600); sec -= hh * 3600;
-    var mm = Math.floor(sec / 60);
-    var ss = sec - mm * 60;
-    document.getElementById('dnD').textContent = dd > 99 ? String(dd) : pad2(dd);
-    document.getElementById('dnH').textContent = pad2(hh);
-    document.getElementById('dnM').textContent = pad2(mm);
-    document.getElementById('dnS').textContent = pad2(ss);
-  }
-  function renderSiteStrip(){
-    // 公告
-    var n = store && store.notice;
-    var nc = document.getElementById('noticeCard');
-    if(nc){
-      if(n && n.on && (String(n.body || '').trim() || String(n.title || '').trim())){
-        nc.style.display = '';
-        nc.className = 'card notice-card' + (n.level === 'warn' ? ' warn' : (n.level === 'good' ? ' good' : ''));
-        document.getElementById('noticeTag').textContent = n.level === 'warn' ? '重要' : (n.level === 'good' ? '喜报' : '公告');
-        var titleEl = document.getElementById('noticeTitle');
-        titleEl.textContent = n.title || '';
-        titleEl.style.display = n.title ? '' : 'none';
-        document.getElementById('noticeBody').textContent = n.body || '';
-        var timeEl = document.getElementById('noticeTime');
-        var stamp = '';
-        if(n.updated){
-          var ud = new Date(n.updated);
-          if(!isNaN(ud.getTime())) stamp = '更新于 ' + (ud.getMonth() + 1) + '/' + ud.getDate() + ' ' + pad2(ud.getHours()) + ':' + pad2(ud.getMinutes());
-        }
-        timeEl.textContent = stamp;
-        timeEl.style.display = stamp ? '' : 'none';
-      }else{
-        nc.style.display = 'none';
-      }
-    }
-    // 倒计时
-    var d = store && store.draw;
-    var dc = document.getElementById('drawCard');
-    if(dc){
-      if(d && d.on){
-        dc.style.display = '';
-        dc.className = 'card draw-card';
-        document.getElementById('drawLabel').textContent = d.title || '距离下次开奖';
-        var ms = parseDrawTarget(d.target);
-        document.getElementById('drawAbs').textContent = ms === null ? '' : fmtAbsTime(ms) + ' 开奖';
-        tickDraw();
-        stopDrawTimer();
-        if(ms !== null && ms > Date.now()) drawTimer = setInterval(tickDraw, 1000);
-      }else{
-        dc.style.display = 'none';
-        stopDrawTimer();
-      }
-    }
-  }
-  // 页面切回来时补一次，避免后台标签页计时被浏览器降频后显示滞后
-  document.addEventListener('visibilitychange', function(){
-    if(!document.hidden && store && store.draw && store.draw.on) tickDraw();
-  });
-
 
   function showError(msg){
     setSource('warn', '读取失败：' + msg, '检查一下 data.json 是否是记账本「导出备份」得到的文件');
@@ -2223,134 +2010,13 @@
     el.textContent = msg; el.style.display = 'block';
   }
 
-  /* ---------- 启动时的六边形脉冲（只亮边线；按格错峰扫过，第一遍红、第二遍白） ---------- */
-  var bootGridRaf = 0;
-  function bootGridStop(){
-    if(bootGridRaf){ cancelAnimationFrame(bootGridRaf); bootGridRaf = 0; }
-    var cv = document.getElementById('w5bGrid');
-    if(cv){
-      var g = cv.getContext('2d');
-      if(g) g.clearRect(0, 0, cv.width, cv.height);
-    }
-  }
-  function bootGridStart(){
-    bootGridStop();
-    var cv = document.getElementById('w5bGrid');
-    if(!cv) return;
-    var light = document.documentElement.getAttribute('data-skin') === '550w-light';
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var W = cv.clientWidth || window.innerWidth;
-    var H = cv.clientHeight || window.innerHeight;
-    if(!W || !H) return;
-    cv.width = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
-    var g = cv.getContext('2d');
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
-
-    /* 与终端背景 buildHex 同一套几何：边长、交错排布、整格随机跳空、每段端点微缩进 */
-    var hs = Math.max(32, Math.min(W, H) * 0.058);
-    var hw = Math.sqrt(3) * hs, rowH = 1.5 * hs;
-    var colsN = Math.ceil(W / hw) + 2, rowsN = Math.ceil(H / rowH) + 2;
-    var V = [[0,-hs], [hw/2,-hs/2], [hw/2,hs/2], [0,hs], [-hw/2,hs/2], [-hw/2,-hs/2]];
-    var cells = [];
-    for(var r = -1; r < rowsN; r++){
-      for(var c = -1; c < colsN; c++){
-        var cx = c*hw + (Math.abs(r) % 2 ? hw/2 : 0), cy = r*rowH;
-        var cell = {
-          seg: [],
-          skip: Math.random() < 0.16,          // 和背景一样整格跳空
-          j: 0.70 + Math.random() * 0.30,      // 每格亮度上限
-          n: (Math.random() - 0.5) * 0.10,     // 波前抖动
-          dur: 0.84 + Math.random() * 0.34     // 每格亮起时长不同
-        };
-        for(var e = 0; e < 6; e++){
-          var A = V[e], B = V[(e+1) % 6];
-          var x1 = cx + A[0], y1 = cy + A[1], x2 = cx + B[0], y2 = cy + B[1];
-          var t0 = Math.random() * 0.03, t1 = 1 - Math.random() * 0.03;
-          cell.seg.push([x1 + (x2-x1)*t0, y1 + (y2-y1)*t0, x1 + (x2-x1)*t1, y1 + (y2-y1)*t1]);
-        }
-        var ux = (cx + hw) / (W + hw*2), uy = (cy + rowH) / (H + rowH*2);
-        // 波前：线性斜扫 + 每格一点抖动，前沿是锯齿状而不是一条直线
-        cell.d1 = Math.min(1, Math.max(0, ux*0.80 + uy*0.64 + cell.n * 1.6));  // 红：左上扫到右下
-        cell.d2 = Math.min(1, Math.max(0, (1-ux)*0.76 + (1-uy)*0.60 + cell.n * 1.6)); // 白：右下扫回左上
-        cells.push(cell);
-      }
-    }
-
-    var PEAK = 0.35;                                  // 亮度峰值
-    var pulses = [
-      { start: 0,   dur: 280, spread: 540, rgb: '179,39,42',  white: false, d: 'd1' },  // 第一次：红
-      { start: 850, dur: 290, spread: 540, rgb: '255,255,255', white: true,  d: 'd2' }  // 第二次：白
-    ];
-    var TOTAL = 1740;
-    var t0 = performance.now();
-    /* 快起慢落：前面一道亮边，后面拖一条渐暗的尾，扫过去才有速度感 */
-    function env(u){
-      if(u <= 0 || u >= 1) return 0;
-      if(u < 0.18) return u / 0.18;
-      return Math.pow((1 - u) / 0.82, 1.7);
-    }
-
-    function frame(now){
-      var t = now - t0;
-      g.clearRect(0, 0, W, H);
-      for(var i = 0; i < cells.length; i++){
-        var cell = cells[i];
-        if(cell.skip) continue;
-        var a = 0, white = false, rgb = '';
-        for(var p = 0; p < pulses.length; p++){
-          var pl = pulses[p];
-          var u = (t - pl.start - cell[pl.d] * pl.spread) / (pl.dur * cell.dur);
-          var v = env(u) * PEAK * cell.j;
-          if(v > a){ a = v; white = pl.white; rgb = pl.rgb; }
-        }
-        if(a <= 0.004) continue;
-        var k = Math.min(1, a / PEAK);
-        g.beginPath();
-        for(var s = 0; s < cell.seg.length; s++){
-          var sg = cell.seg[s];
-          g.moveTo(sg[0], sg[1]);
-          g.lineTo(sg[2], sg[3]);
-        }
-        if(white && light){
-          g.lineWidth = 2.6 + 0.5 * k;
-          g.strokeStyle = 'rgba(8,12,16,' + (a * 0.5).toFixed(3) + ')';
-          g.stroke();
-          g.lineWidth = 1 + 0.5 * k;
-          g.strokeStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.7).toFixed(3) + ')';
-          g.stroke();
-        }else if(white){
-          g.lineWidth = 1 + 0.5 * k;
-          g.strokeStyle = 'rgba(255,255,255,' + Math.min(1, a * 1.25).toFixed(3) + ')';
-          g.stroke();
-        }else{
-          // 波峰处偏亮红，尾部回到深红，扫过去有明暗层次
-          var r0 = 179 + 56 * k, g0 = 39 + 36 * k, b0 = 42 + 34 * k;
-          g.lineWidth = 1 + 0.5 * k;
-          g.strokeStyle = 'rgba(' + (r0|0) + ',' + (g0|0) + ',' + (b0|0) + ',' + a.toFixed(3) + ')';
-          g.stroke();
-        }
-      }
-      if(t < TOTAL){
-        bootGridRaf = requestAnimationFrame(frame);
-      }else{
-        bootGridRaf = 0;
-        g.clearRect(0, 0, W, H);
-      }
-    }
-    bootGridRaf = requestAnimationFrame(frame);
-  }
-
   /* ---------- 启动序列 ---------- */
   var bootEl = null;
   function buildBoot(){
     if(bootEl) return bootEl;
     bootEl = document.createElement('div'); bootEl.id = 'w5Boot';
-    bootEl.innerHTML = '<canvas class="w5b-grid" id="w5bGrid"></canvas>' +
-      '<div class="w5b-scan"></div>' +
+    bootEl.innerHTML = '<div class="w5b-scan"></div>' +
       '<div class="w5b-ring"></div><div class="w5b-ring r2"></div><div class="w5b-ring r3"></div>' +
-      '<div class="w5b-tear" id="w5bTear"></div>' +
       '<div class="w5b-flash" id="w5bFlash"></div>' +
       '<div style="width:min(720px,84vw);position:relative;z-index:2">' +
         '<div class="w5b-line" id="w5bL1"></div>' +
@@ -2374,7 +2040,6 @@
     L1.textContent = ''; L2.textContent = ''; L3.textContent = ''; L4.textContent = '';
     fill.style.width = '0%'; pct.textContent = '0%';
     el.classList.add('on');
-    bootGridStart();
     var timers = [], finished = false;
     var rd = function(a,b){ return Math.floor(a + Math.random()*(b-a)); };
     var hex = function(){ return ('0000' + Math.floor(Math.random()*65536).toString(16).toUpperCase()).slice(-4); };
@@ -2398,17 +2063,10 @@
     function finish(){
       if(finished) return;
       finished = true; stopAll();
-      bootGridStop();
       L1.textContent = lines[0].text; L2.textContent = lines[1].text;
       L3.textContent = lines[2].text; L4.textContent = lines[3].text;
       fill.style.width = '100%'; pct.textContent = '100%';
       flash.style.animation = 'w5bootFlash .3s ease-out';
-      var tear = document.getElementById('w5bTear');
-      if(tear){
-        tear.style.animation = 'none';
-        void tear.offsetWidth;
-        tear.style.animation = 'w5tear .26s ease-out';
-      }
       setTimeout(function(){
         el.classList.remove('on');
         flash.style.animation = '';
@@ -2450,25 +2108,11 @@
 
     // 已经在终端里：直接切暗 / 亮 / 退出
     if(skinName()){
-      var cur = skinName();
+      applySkin(mode);
       gateMsg('');
       clearNameInput();
-      if(mode === cur){   // 同一个模式：不重复播动画
-        if(mode === 'std'){ setModeLine(''); }
-        else { setModeLine('MODE · ' + modeLabel(mode) + ' 已接入 · 输入名字继续查询'); }
-        return true;
-      }
-      if(mode === 'std'){
-        applySkin(mode);
-        setModeLine('');
-        return true;
-      }
-      // 暗 ↔ 亮：和记账本一样重播一遍启动序列
-      runBoot(mode, function(){
-        applySkin(mode);
-        setModeLine('MODE · ' + modeLabel(mode) + ' 已接入 · 输入名字继续查询');
-        try{ document.getElementById('pickCard').style.display = ''; }catch(e){}
-      });
+      if(mode === 'std'){ setModeLine(''); }
+      else { setModeLine('MODE · ' + modeLabel(mode) + ' 已接入 · 输入名字继续查询'); }
       return true;
     }
 
