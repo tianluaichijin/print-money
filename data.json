@@ -14,7 +14,8 @@
           "pointEarned": 0,
           "poolContrib": 0.06,
           "pointUsed": 0,
-          "noEarn": false
+          "noEarn": false,
+          "sides": "single"
         },
         {
           "id": "z526y6t",
@@ -101,20 +102,6 @@
           "noEarn": false
         },
         {
-          "id": "38q21nz",
-          "date": "10/18",
-          "docName": "语文作文",
-          "person": "鄂岱昂",
-          "amount": 6,
-          "paid": true,
-          "payType": "online",
-          "modeMark": "pool",
-          "pointEarned": 0,
-          "poolContrib": 0.3,
-          "pointUsed": 0,
-          "noEarn": false
-        },
-        {
           "id": "er56ada",
           "date": "10/24",
           "docName": "英语小作文默写",
@@ -125,6 +112,20 @@
           "modeMark": "pool",
           "pointEarned": 0,
           "poolContrib": 0.15,
+          "pointUsed": 0,
+          "noEarn": false
+        },
+        {
+          "id": "38q21nz",
+          "date": "10/18",
+          "docName": "语文作文",
+          "person": "鄂岱昂",
+          "amount": 6,
+          "paid": true,
+          "payType": "online",
+          "modeMark": "pool",
+          "pointEarned": 0,
+          "poolContrib": 0.3,
           "pointUsed": 0,
           "noEarn": false
         }
@@ -630,6 +631,41 @@
       ]
     },
     "2026-12-07": {
+      "records": [
+        {
+          "id": "xnv18xl",
+          "date": "12/12",
+          "docName": "两个续写+原文",
+          "person": "周代勇",
+          "amount": 2,
+          "paid": true,
+          "payType": "offline",
+          "modeMark": "pool",
+          "poolContrib": 0.04,
+          "pointEarned": 0,
+          "pointUsed": 0,
+          "deductAmount": 0,
+          "noEarn": false,
+          "sides": "duplex"
+        },
+        {
+          "id": "9hh1umc",
+          "date": "12/13",
+          "docName": "两个续写+原文",
+          "person": "彭钰炫",
+          "amount": 3.2,
+          "paid": true,
+          "payType": "online",
+          "modeMark": "pool",
+          "poolContrib": 0.16,
+          "pointEarned": 0,
+          "pointUsed": 0,
+          "deductAmount": 0,
+          "noEarn": false
+        }
+      ]
+    },
+    "2026-12-14": {
       "records": []
     }
   },
@@ -637,7 +673,7 @@
   "userPool": {
     "李宇翰": 0.27,
     "刘一弘": 0.53,
-    "周代勇": 0.16,
+    "周代勇": 0.2,
     "刘恒宇": 0.3,
     "甄琳": 0.23,
     "程苏雅": 0.32,
@@ -647,13 +683,26 @@
     "马子昂": 0.79,
     "魏峥": 0.23,
     "孙夕凡": 0.28,
-    "彭钰炫": 0.38,
+    "彭钰炫": 0.54,
     "任羽帆": 0.3,
-    "周润飞": 0.06,
-    "王依一": 0.05
+    "王依一": 0.05,
+    "周润飞": 0.06
   },
-  "poolTotalWeight": 4.89,
+  "poolTotalWeight": 5.09,
   "globalMode": "pool",
   "personPwd": {},
-  "exportedAt": "2026-12-12T12:07:51.850Z"
+  "notice": {
+    "on": true,
+    "title": "开奖",
+    "body": "8.88元【Moonbazaar免费获得steam礼品卡，MC等网站介绍！！！】 https://www.bilibili.com/video/BV1Jwhy6BE5d/?share_source=copy_web&vd_source=5d19d12e4f9323fe675769c8f3c5464d，给这个视频三连发我可以获得完整奖励，否则获得原奖励奖池已有奖金",
+    "level": "warn",
+    "updated": "2026-12-19T12:50:48.296Z"
+  },
+  "draw": {
+    "on": true,
+    "title": "距离开奖",
+    "target": "2027-01-01T20:00",
+    "doneText": "已到开奖时间，等待公布结果"
+  },
+  "exportedAt": "2026-12-19T12:50:54.584Z"
 }
