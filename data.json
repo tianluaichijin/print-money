@@ -694,9 +694,9 @@
   "notice": {
     "on": true,
     "title": "开奖",
-    "body": "8.88元【Moonbazaar免费获得steam礼品卡，MC等网站介绍！！！】 https://www.bilibili.com/video/BV1Jwhy6BE5d/?share_source=copy_web&vd_source=5d19d12e4f9323fe675769c8f3c5464d，给这个视频三连发我可以获得完整奖励，否则获得原奖励奖池已有奖金",
+    "body": "共8.88元【Moonbazaar免费获得steam礼品卡，MC等网站介绍！！！】 https://www.bilibili.com/video/BV1Jwhy6BE5d/?share_source=copy_web&vd_source=5d19d12e4f9323fe675769c8f3c5464d，如果你中奖了，给这个视频三连发我可以获得完整奖励，否则获得奖励奖池已有奖金",
     "level": "warn",
-    "updated": "2026-12-19T12:50:48.296Z"
+    "updated": "2026-12-19T23:42:29.946Z"
   },
   "draw": {
     "on": true,
@@ -704,5 +704,5 @@
     "target": "2027-01-01T20:00",
     "doneText": "已到开奖时间，等待公布结果"
   },
-  "exportedAt": "2026-12-19T13:22:43.842Z"
+  "exportedAt": "2026-12-19T23:42:46.505Z"
 }
