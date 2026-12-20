@@ -223,6 +223,7 @@
   .hero-label{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:6px}
   .hero-num{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1.08;letter-spacing:-.02em}
   .hero-num small{font-size:14px;font-weight:600;color:var(--muted);margin-left:5px;letter-spacing:0}
+  .hero-num .neg-num{color:var(--unpaid)}
   .hero-side{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
   .pill{
     display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
@@ -791,7 +792,7 @@
 
   <!-- 抽奖奖池 -->
   <div class="card">
-    <h2>抽奖奖池 <span class="hint">中奖概率 = 我的投入 ÷ 总奖池</span></h2>
+    <h2>抽奖奖池 <span class="hint">中奖概率 = 我的投入 ÷ 全体投入（追加奖励不计入概率）</span></h2>
     <div class="grid3">
       <div class="stat"><div class="label">当前总奖池</div><div class="value" id="poolTotal">¥0.00</div></div>
       <div class="stat"><div class="label">我的投入</div><div class="value" id="poolMine">¥0.00</div></div>
@@ -1091,6 +1092,14 @@
     var single = String(raw.person == null ? '' : raw.person).trim();
     if(!single && list.length === 1) single = list[0];
     var poolTotal = clamp0(Number(raw.poolTotalWeight) || 0);
+    var poolExtra = clamp0(Number(raw.poolExtra) || 0);
+    var pointAdj = {};
+    if(raw.pointAdj && typeof raw.pointAdj === 'object' && !Array.isArray(raw.pointAdj)){
+      Object.keys(raw.pointAdj).forEach(function(n){
+        var v = Number(raw.pointAdj[n]) || 0;
+        if(n && v) pointAdj[String(n).trim()] = round2(v);
+      });
+    }
     // 公告栏 / 开奖倒计时（在记账本「设置 → 查询网站」里编辑）
     var nRaw = (raw.notice && typeof raw.notice === 'object') ? raw.notice : null;
     var notice = nRaw ? {
@@ -1108,7 +1117,8 @@
       doneText: String(dRaw.doneText == null ? '' : dRaw.doneText).trim().slice(0, 40)
     } : null;
     return { weeks: weeks, persons: list, userPoint: up, userPool: ug,
-             poolTotalWeight: poolTotal, single: single, mode: raw.globalMode || '',
+             poolTotalWeight: poolTotal, poolExtra: poolExtra, pointAdj: pointAdj,
+             single: single, mode: raw.globalMode || '',
              personPwd: pwd, notice: notice, draw: draw };
   }
 
@@ -1129,7 +1139,8 @@
   // 可用：只算本周之前获得的积分，扣掉所有已用
   function usable(name, ref){
     var L = ledger(name);
-    if(!L.touched) return balance(name);       // 只有余额、没有流水（如导入）
+    var adj = (store.pointAdj && store.pointAdj[name]) || 0;   // 记账本里手动加/扣的积分
+    if(!L.touched) return round2(balance(name) + adj);       // 只有余额、没有流水（如导入）
     var before = 0;
     Object.keys(store.weeks).forEach(function(k){
       if(k >= ref) return;
@@ -1137,7 +1148,7 @@
         if(r.person === name) before += r.pointEarned;
       });
     });
-    return clamp0(before - L.used);
+    return round2(before - L.used + adj);   // 手动扣成负数时如实显示
   }
   // 下周可用：本周及以后新计入的积分
   function pending(name, ref){
@@ -1158,11 +1169,14 @@
       var w = clamp0(store.userPool[n]);
       if(w > 0){ sum += w; people++; }
     });
-    var total = clamp0(store.poolTotalWeight);
-    if(total <= 0 && sum > 0) total = sum;   // 兜底：备份里没存总数时按个人权重求和
+    var weightTotal = clamp0(store.poolTotalWeight);
+    if(weightTotal <= 0 && sum > 0) weightTotal = sum;   // 兜底：备份里没存总数时按个人权重求和
+    var extra = clamp0(store.poolExtra);                 // 记账本里追加的奖励，只加钱不算概率
+    var total = weightTotal + extra;
     // 单人分享文件里“总奖池”就等于自己的投入，拿不到别人的，不能当真实奖池
-    var known = !(store.single && people <= 1 && Math.abs(total - mine) < 0.005);
-    return { total: round2(total), mine: round2(mine), people: people, known: known };
+    var known = !(store.single && people <= 1 && Math.abs(weightTotal - mine) < 0.005);
+    return { total: round2(total), weightTotal: round2(weightTotal), extra: round2(extra),
+             mine: round2(mine), people: people, known: known };
   }
 
   function personRecords(name){
@@ -1326,8 +1340,10 @@
 
     document.getElementById('heroLabel').textContent = name + ' · 可用积分（本周可抵扣）';
     document.getElementById('usableNum').textContent = fmt(can);
+    document.getElementById('usableNum').className = can < 0 ? 'neg-num' : '';
     document.getElementById('phName').textContent = name + ' · 打印记录与积分';
-    document.getElementById('phMeta').textContent = '可用 ' + fmt(can) + ' 分（线上抵 ¥' + fmt(can / DEDUCT_ONLINE) + ' / 线下抵 ¥' + fmt(can / DEDUCT_OFFLINE) + '）' +
+    document.getElementById('phMeta').textContent = '可用 ' + fmt(can) + ' 分' +
+      (can > 0 ? '（线上抵 ¥' + fmt(can / DEDUCT_ONLINE) + ' / 线下抵 ¥' + fmt(can / DEDUCT_OFFLINE) + '）' : '（不够抵扣）') +
       (pend > 0 ? ' · 下周可用 ' + fmt(pend) + ' 分' : '') + ' · 共 ' + recs.length + ' 笔 ¥' + fmt(total) +
       ' · 打印于 ' + nowText();
     document.title = name + ' · 打印记录与积分';
@@ -1361,7 +1377,7 @@
     document.getElementById('usableHint').textContent = hint;
 
     // 抽奖奖池
-    var pct = (PS.known && PS.total > 0) ? (PS.mine / PS.total * 100) : 0;
+    var pct = (PS.known && PS.weightTotal > 0) ? (PS.mine / PS.weightTotal * 100) : 0;
     document.getElementById('poolTotal').textContent = PS.known ? '¥' + fmt(PS.total) : '—';
     document.getElementById('poolMine').textContent = '¥' + fmt(PS.mine);
     document.getElementById('poolPct').textContent = PS.known ? pct.toFixed(2) + '%' : '—';
@@ -1369,10 +1385,13 @@
     var note;
     if(!PS.known){
       note = '这份文件只有你自己的记录，拿不到总奖池，所以看不出中奖率；需要站点放进完整备份。';
+    }else if(PS.extra > 0 && PS.weightTotal <= 0){
+      note = '当前只有追加奖励 ¥' + fmt(PS.extra) + '，还没有人通过「奖池模式」的账单投入，所以暂无中奖概率；等有账单计入后即可按权重开奖。';
     }else if(PS.total <= 0){
       note = '当前奖池为空，还没有「奖池模式」的账单。奖池由奖池模式的账单按线上 5% / 线下 2% 累积，用积分抵扣的账单按抵扣后的金额计入。';
     }else{
-      note = '共 ' + PS.people + ' 人参与；中奖率 = 我的投入 ÷ 总奖池。奖池只由「奖池模式」的账单累积（线上 5% / 线下 2%），用积分抵扣的账单按抵扣后的金额计入。';
+      note = '共 ' + PS.people + ' 人参与；中奖率 = 我的投入 ÷ 权重合计（¥' + fmt(PS.weightTotal) + '）。奖池只由「奖池模式」的账单累积（线上 5% / 线下 2%），用积分抵扣的账单按抵扣后的金额计入。'
+        + (PS.extra > 0 ? ' 其中 ¥' + fmt(PS.extra) + ' 为追加奖励，不参与概率计算。' : '');
     }
     document.getElementById('poolNote').textContent = note;
 
@@ -1499,7 +1518,7 @@
     Object.keys(store.userPool || {}).forEach(function(n){ sum += clamp0(store.userPool[n]); });
     var t = clamp0(store.poolTotalWeight);
     if(t <= 0 && sum > 0) t = sum;
-    return round2(t);
+    return round2(t + clamp0(store.poolExtra));
   }
 
   // 所有人的记录：姓名排序，同一个人内部按周倒序
