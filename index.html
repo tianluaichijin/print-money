@@ -157,6 +157,38 @@
   .name-gate button{padding:11px 20px;font-weight:600}
   .gate-err{display:none;margin-top:10px;font-size:12.5px;color:var(--unpaid);line-height:1.6}
   .gate-tip{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.75}
+  /* ===== 全屏登录锁：没登录前什么都看不到 ===== */
+  body.auth-lock{overflow:hidden}
+  body.auth-lock .topbar{display:none !important}
+  body.auth-lock .content > *:not(#pickCard){display:none !important}
+  body.auth-lock #w5Status,
+  body.auth-lock .w5-corner{display:none !important}
+  body.auth-lock #pickCard{
+    display:flex !important; position:fixed; inset:0; z-index:180; margin:0;
+    border:0; border-radius:0; background:var(--bg);
+    padding:28px 18px; align-items:center; justify-content:center; overflow:auto;
+  }
+  body.auth-lock #pickCard .gate-inner{
+    width:100%; max-width:420px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:28px 26px 24px;
+    box-shadow:0 20px 60px rgba(10,18,35,.16);
+  }
+  .gate-brand{margin-bottom:20px}
+  .gate-mark{font-size:10px; letter-spacing:.22em; color:var(--muted); margin-bottom:10px}
+  .gate-brand h2{font-size:21px; letter-spacing:-.01em; margin-bottom:6px}
+  .gate-sub{font-size:12.5px; color:var(--muted); line-height:1.6}
+  html[data-skin^="550w"] body.auth-lock #pickCard{background:transparent}
+  html[data-skin^="550w"] body.auth-lock #pickCard .gate-inner{
+    background:#050505; border:1px solid #2a2a2a; border-radius:0;
+    box-shadow:0 0 0 1px rgba(179,39,42,.12), 0 20px 60px rgba(0,0,0,.9);
+  }
+  html[data-skin="550w-light"] body.auth-lock #pickCard .gate-inner{
+    background:#fff; border:1px solid #d7dbdc; border-radius:6px; box-shadow:0 18px 50px rgba(16,24,40,.16);
+  }
+  @media (max-width:520px){
+    body.auth-lock #pickCard{padding:16px 12px; align-items:flex-start}
+    body.auth-lock #pickCard .gate-inner{padding:22px 18px 20px; margin-top:6vh}
+  }
   /* ===== 登录表单 ===== */
   .login-form{display:flex;flex-direction:column;gap:10px}
   .lf-row{display:flex;flex-direction:column;gap:6px}
@@ -662,7 +694,7 @@
   }
 </style>
 </head>
-<body>
+<body class="auth-lock">
 <div class="topbar">
   <div>
     <h1>打印记录查询</h1>
@@ -706,24 +738,30 @@
 </div>
 
 <div class="card" id="pickCard" style="display:none">
-  <h2 id="gateTitle">登录查看我的记录 <span class="hint">只看自己的打印记录与积分</span></h2>
-  <div class="login-form" id="loginForm">
-    <div class="lf-row">
-      <label class="lf-label" for="nameInput">姓名</label>
-      <input id="nameInput" type="text" maxlength="24" autocomplete="username" placeholder="例如：张三">
+  <div class="gate-inner">
+    <div class="gate-brand">
+      <div class="gate-mark">PRINT · LEDGER</div>
+      <h2 id="gateTitle">打印记录查询</h2>
+      <p class="gate-sub">只读查看 · 输入姓名与密码后才显示数据</p>
     </div>
-    <div class="lf-row">
-      <label class="lf-label" for="pwdInput">密码 <span class="lf-hint">没设置密码就留空；需要设置密码请联系我</span></label>
-      <input id="pwdInput" type="password" maxlength="64" autocomplete="current-password" placeholder="没有密码可留空">
+    <div class="login-form" id="loginForm">
+      <div class="lf-row">
+        <label class="lf-label" for="nameInput">姓名</label>
+        <input id="nameInput" type="text" maxlength="24" autocomplete="username" placeholder="例如：张三">
+      </div>
+      <div class="lf-row">
+        <label class="lf-label" for="pwdInput">密码 <span class="lf-hint">没设置密码就留空；需要设置密码请联系我</span></label>
+        <input id="pwdInput" type="password" maxlength="64" autocomplete="current-password" placeholder="没有密码可留空">
+      </div>
+      <label class="lf-remember" for="rememberChk">
+        <input type="checkbox" id="rememberChk"> 记住我，下次打开直接进入
+      </label>
+      <button class="small lf-btn" id="loginGo">进入</button>
     </div>
-    <label class="lf-remember" for="rememberChk">
-      <input type="checkbox" id="rememberChk"> 记住我，下次打开直接进入
-    </label>
-    <button class="small lf-btn" id="loginGo">进入</button>
+    <div class="gate-err" id="gateErr" role="alert" aria-live="polite"></div>
+    <div class="gate-tip" id="gateTip">名字要和记账时的写法一致；没设过密码的人密码留空即可，忘记密码或需要设密码请联系记账的人。</div>
+    <div class="w5-modeline" id="w5ModeLine"></div>
   </div>
-  <div class="gate-err" id="gateErr" role="alert" aria-live="polite"></div>
-  <div class="gate-tip" id="gateTip">名字要和记账时的写法一致；没设过密码的人密码留空即可，忘记密码或需要设密码请联系记账的人。</div>
-  <div class="w5-modeline" id="w5ModeLine"></div>
 </div>
 
 <div id="emptyCard" class="card">
@@ -837,7 +875,7 @@
     <h2>友情链接 <span class="hint">常见好用的站点</span></h2>
     <div class="fl-list">
       <!-- ↓ 把 href 换成你要放的网址、文字也改掉；要多几个就复制整行 <a class="fl-item"> -->
-      <a class="fl-item" href="https://docs.qq.com/sheet/DYkt5Q0xyQ2xJQnBW?tab=000001" target="_blank" rel="noopener">会考成绩</a
+      <a class="fl-item" href="https://example.com" target="_blank" rel="noopener">友情链接位 · 待填写</a>
     </div>
   </div>
 </div>
@@ -1209,6 +1247,7 @@
     document.getElementById('adminPanel').style.display = 'none';
     document.getElementById('switchBtn').style.display = 'none';
     document.getElementById('printBtn').disabled = true;
+    document.body.classList.add('auth-lock');
     card.style.display = '';
     gateError('');
     var input = document.getElementById('nameInput');
@@ -1221,6 +1260,7 @@
   }
 
   function enterPerson(name){
+    document.body.classList.remove('auth-lock');
     curPerson = name;
     if(window.__w5AfterPerson) window.__w5AfterPerson(name);
     try{ localStorage.setItem(NAME_KEY, name); }catch(e){}
@@ -1234,6 +1274,7 @@
 
   // 一次提交：姓名 + 密码（没设密码的人密码留空）
   function submitGate(){
+    if(!store){ gateError('数据还在读取，请稍等一秒再试'); return; }
     var q = String(document.getElementById('nameInput').value || '').trim();
     var pwd = String((document.getElementById('pwdInput') || {}).value || '');
     if(!q){ gateError('请输入姓名'); return; }
@@ -1476,6 +1517,7 @@
   }
 
   function enterAdmin(){
+    document.body.classList.remove('auth-lock');
     curPerson = '';
     document.getElementById('pickCard').style.display = 'none';
     document.getElementById('panel').style.display = 'none';
@@ -1981,6 +2023,7 @@
       applyData(raw, '站点数据 ' + url, '');
     }).catch(function(){
       setSource('warn', '还没有数据', '把记账本导出的 data.json 放到本页同目录即可');
+      document.body.classList.remove('auth-lock');   // 没数据时放开锁屏，直接看提示
       document.getElementById('panel').style.display = 'none';
       document.getElementById('emptyCard').style.display = '';
     });
